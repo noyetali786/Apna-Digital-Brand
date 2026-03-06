@@ -9,93 +9,80 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap');
         body { font-family: 'Poppins', 'Hind', sans-serif; scroll-behavior: smooth; }
-        .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-        }
+        .page { display: none; }
+        .active-page { display: block; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-gray-50">
 
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-blue-700 italic">Apna Digital <span class="text-orange-500">Brand</span></div>
-            <a href="https://wa.me/918809829087" class="bg-green-500 text-white px-6 py-2 rounded-full font-bold hover:bg-green-600 shadow-md flex items-center">
-                <i class="fab fa-whatsapp mr-2"></i> चैट करें
-            </a>
+    <div class="bg-orange-600 text-white text-center py-2 text-sm font-bold sticky top-0 z-[60]">
+        🔥 नया ऑफर: दुकान को Google पर लाने के लिए आज ही संपर्क करें! <a href="https://wa.me/918809829087" class="underline ml-2 text-yellow-200">अभी जुड़ें</a>
+    </div>
+
+    <nav class="bg-white shadow-lg sticky top-[36px] z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center overflow-x-auto">
+            <div class="text-xl font-bold text-blue-700 whitespace-nowrap mr-4">M.N Ali Khan</div>
+            <div class="flex space-x-4 text-sm font-bold">
+                <button onclick="showPage('home')" class="text-blue-600 hover:text-orange-500 uppercase">Home</button>
+                <button onclick="showPage('connect')" class="text-blue-600 hover:text-orange-500 uppercase">Connect</button>
+                <button onclick="showPage('services')" class="text-blue-600 hover:text-orange-500 uppercase">Services</button>
+                <button onclick="showPage('about')" class="text-blue-600 hover:text-orange-500 uppercase">About</button>
+            </div>
         </div>
     </nav>
 
-    <section class="hero-section text-white py-24 px-6 text-center">
-        <div class="max-w-4xl mx-auto">
-            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">क्या आपकी दुकान सिर्फ एक गली तक सीमित रहेगी?</h1>
-            <p class="text-xl md:text-2xl mb-10 text-gray-200">मैं, <strong>M.N Ali Khan</strong>, आपकी बरसों की मेहनत को बनाऊंगा शहर का No. 1 डिजिटल ब्रांड।</p>
-            <div class="flex flex-wrap justify-center gap-6">
-                <a href="#pricing" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-xl font-bold text-lg shadow-lg">ग्रोथ शुरू करें</a>
-                <a href="tel:+918809829087" class="bg-white text-blue-900 px-10 py-4 rounded-xl font-bold text-lg shadow-lg hover:bg-gray-100">कॉल करें</a>
+    <div id="home" class="page active-page">
+        <section class="bg-blue-900 text-white py-20 px-6 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">Apna Digital Brand</h1>
+            <p class="mb-8 text-gray-200">"मैं आपकी दुकान को डिजिटल पहचान दिलाने में मदद करता हूँ"</p>
+            <button onclick="showPage('services')" class="bg-orange-500 px-8 py-3 rounded-full font-bold shadow-lg">मेरी सेवाएं देखें</button>
+        </section>
+        <section class="py-12 px-6 container mx-auto">
+            <div class="bg-white p-6 rounded-xl shadow-md border-l-8 border-blue-600">
+                <h3 class="font-bold text-xl mb-2">लेटेस्ट अपडेट:</h3>
+                <p>दुकानदारों के लिए नया WhatsApp Marketing कोर्स शुरू हो चुका है।</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="connect" class="page py-16 px-6 container mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-10 text-blue-900">ग्राहक कनेक्ट</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-green-500">
+                <h3 class="text-xl font-bold mb-4">WhatsApp Community</h3>
+                <p class="text-gray-600">हम आपके ग्राहकों का सीधा संपर्क आपसे कराएंगे।</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md border-b-4 border-blue-500">
+                <h3 class="text-xl font-bold mb-4">Google Maps</h3>
+                <p class="text-gray-600">आपकी दुकान को Google पर सर्च में नंबर 1 लाएंगे।</p>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section id="services" class="py-20 container mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-16 text-blue-900 underline decoration-orange-500 decoration-4 underline-offset-8">मेरी डिजिटल सेवाएं</h2>
-        <div class="grid md:grid-cols-3 gap-10">
-            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-8 border-blue-500">
-                <div class="text-4xl text-blue-500 mb-6"><i class="fas fa-map-marker-alt"></i></div>
-                <h3 class="text-2xl font-bold mb-4">Google Maps सेटअप</h3>
-                <p class="text-gray-600 italic">"पूरी दुनिया देखेगी अब आपकी दुकान का पता! ग्राहक एक क्लिक में आपकी चौखट पर।"</p>
-            </div>
-            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-8 border-green-500">
-                <div class="text-4xl text-green-500 mb-6"><i class="fab fa-whatsapp"></i></div>
-                <h3 class="text-2xl font-bold mb-4">WhatsApp कम्युनिटी</h3>
-                <p class="text-gray-600 italic">"ग्राहकों को परिवार बनाइये! नया स्टॉक आते ही सीधे उनके फोन पर जानकारी भेजें।"</p>
-            </div>
-            <div class="bg-white p-8 rounded-3xl shadow-lg border-t-8 border-orange-500">
-                <div class="text-4xl text-orange-500 mb-6"><i class="fas fa-paint-brush"></i></div>
-                <h3 class="text-2xl font-bold mb-4">फेस्टिवल बैनर्स</h3>
-                <p class="text-gray-600 italic">"दिवाली, ईद या होली, आपकी दुकान का नाम हर फोन पर चमकेगा डिजिटल पोस्टर्स के साथ।"</p>
-            </div>
+    <div id="services" class="page py-16 px-6 container mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-10">मेरी सर्विसेज</h2>
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+            <div class="bg-white p-6 rounded-xl shadow"><i class="fas fa-bullhorn text-4xl text-blue-600 mb-4"></i><h4 class="font-bold">Branding</h4></div>
+            <div class="bg-white p-6 rounded-xl shadow"><i class="fas fa-paint-brush text-4xl text-orange-600 mb-4"></i><h4 class="font-bold">Banner Design</h4></div>
+            <div class="bg-white p-6 rounded-xl shadow"><i class="fas fa-map-marker-alt text-4xl text-green-600 mb-4"></i><h4 class="font-bold">Google Listing</h4></div>
         </div>
-    </section>
+    </div>
 
-    <section id="pricing" class="py-20 container mx-auto px-6 text-center">
-        <h2 class="text-3xl font-bold mb-16 text-blue-900">बेहतरीन प्लान्स (Investment)</h2>
-        <div class="flex flex-wrap justify-center gap-10">
-            <div class="bg-white p-10 rounded-3xl shadow-xl w-full md:w-80 border border-gray-100">
-                <h4 class="text-xl font-bold mb-4">सिल्वर पैक</h4>
-                <div class="text-4xl font-bold mb-6 text-blue-600">₹1,499</div>
-                <ul class="text-left space-y-4 mb-10 text-gray-600">
-                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> Google Maps सेटअप</li>
-                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> WhatsApp ग्रुप सेटअप</li>
-                </ul>
-                <a href="https://wa.me/918809829087?text=Hi, I am interested in Silver Pack" class="block bg-blue-600 text-white py-3 rounded-xl font-bold">बुक करें</a>
-            </div>
-            <div class="bg-white p-10 rounded-3xl shadow-2xl w-full md:w-80 border-2 border-orange-500 transform scale-105">
-                <div class="bg-orange-500 text-white text-xs py-1 px-4 rounded-full inline-block mb-4 uppercase font-bold">Best Value</div>
-                <h4 class="text-xl font-bold mb-4">गोल्ड पैक (Full Growth)</h4>
-                <div class="text-4xl font-bold mb-6 text-orange-600">₹3,999</div>
-                <ul class="text-left space-y-4 mb-10 text-gray-600">
-                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> सिल्वर पैक के सारे फायदे</li>
-                    <li><i class="fas fa-check-circle text-green-500 mr-2"></i> सालभर के फेस्टिवल बैनर</li>
-                </ul>
-                <a href="https://wa.me/918809829087?text=Hi, I am interested in Gold Pack" class="block bg-orange-500 text-white py-3 rounded-xl font-bold">ब्रांड बनाइये</a>
-            </div>
+    <div id="about" class="page py-16 px-6 container mx-auto">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">M.N Ali Khan</h2>
+            <p class="text-gray-700 mb-8">मैं एक डिजिटल मार्केटिंग एक्सपर्ट हूँ। मेरा मोबाइल नंबर है: **+91 8809829087**।</p>
+            <a href="https://wa.me/918809829087" class="bg-green-500 text-white px-10 py-4 rounded-full font-bold text-xl"><i class="fab fa-whatsapp mr-2"></i>बात करें</a>
         </div>
-    </section>
+    </div>
 
-    <footer class="bg-white py-12 border-t-2 text-center">
-        <div class="container mx-auto px-6">
-            <h3 class="text-2xl font-bold text-blue-900 mb-6 italic uppercase tracking-widest">"आपकी तरक्की, मेरी जिम्मेदारी"</h3>
-            <div class="bg-blue-50 p-6 rounded-2xl inline-block text-left mb-6">
-                <p class="mb-2"><strong><i class="fas fa-user text-blue-600 mr-2"></i> नाम:</strong> M.N Ali Khan</p>
-                <p class="mb-2"><strong><i class="fas fa-phone text-blue-600 mr-2"></i> फोन:</strong> +91 8809829087</p>
-                <p class="mb-2"><strong><i class="fas fa-envelope text-blue-600 mr-2"></i> ईमेल:</strong> noyetali786@gmail.com</p>
-                <p class="mb-2"><strong><i class="fas fa-wallet text-blue-600 mr-2"></i> भुगतान:</strong> 50% Advance Required</p>
-            </div>
-            <p class="text-xs text-gray-400 mt-6">&copy; 2026 Apna Digital Brand. सभी अधिकार सुरक्षित।</p>
-        </div>
-    </footer>
-
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+            window.scrollTo(0, 0);
+        }
+    </script>
 </body>
 </html>
